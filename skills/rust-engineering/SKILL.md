@@ -116,6 +116,7 @@ Report what ran, passed, failed, or could not run, including relevant excluded t
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
 | Designing or changing domain types, module boundaries, polymorphic seams, ownership, or configuration APIs; reviewing those design choices                     | Read [Design examples](references/design-examples.md) for concrete tradeoffs and examples |
 | Implementing functionality that may replace hand-written support code with a crate, selecting a dependency, or reviewing custom helpers and dependency choices | Read [Crate defaults](references/crate-defaults.md) before choosing an implementation     |
+| Designing or reviewing ownership, API inputs and returns, or dispatch; changing formatting or unsafe code for performance                                      | Read [Performance](references/performance.md) for API and implementation tradeoffs        |
 
 Load only the references relevant to the current task. The decision criteria below apply throughout.
 
@@ -179,6 +180,8 @@ At FFI boundaries, verify layout, ownership transfer, matching deallocation, cal
 Before complicating a design, identify a relevant workload, measure it, locate the bottleneck, make the smallest useful change, and measure again. Prefer algorithmic and architectural improvements before micro-optimizations.
 
 Zero-copy, pooling, unsafe code, custom allocation, lock-free structures, and advanced generics need evidence supporting their added complexity. Report measurements for performance claims.
+
+Preserve simple application APIs when added flexibility has no demonstrated benefit.
 
 ## Dependency Selection
 
